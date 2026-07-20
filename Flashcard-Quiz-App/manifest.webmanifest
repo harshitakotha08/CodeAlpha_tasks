@@ -1,0 +1,19 @@
+{
+  "name": "Flashcard Quiz App",
+  "short_name": "Flashcards",
+  "description": "A colorful flashcard study app with custom decks, slideshow mode, and offline support.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff1df",
+  "theme_color": "#f05a38",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

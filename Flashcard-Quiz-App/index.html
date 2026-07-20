@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f05a38">
+  <meta name="description" content="A colorful flashcard study app with custom decks, slideshow mode, and offline support.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Flashcards">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Flashcard Quiz App</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="sunrise">
+  <header class="app-header">
+    <div class="brand-mark" aria-hidden="true">F</div>
+    <div>
+      <p class="app-kicker">Pocket Study</p>
+      <p class="app-name">Flashcards</p>
+    </div>
+    <button class="install-btn hidden" id="install-btn" type="button">Install App</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="study-panel" aria-labelledby="app-title">
+      <div class="top-bar">
+        <div>
+          <p class="eyebrow">Study deck</p>
+          <h1 id="app-title">Flashcard Quiz</h1>
+        </div>
+        <p class="counter" id="card-counter">0 / 0</p>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <span id="progress-bar"></span>
+      </div>
+
+      <article class="flashcard" id="flashcard" aria-live="polite">
+        <p class="card-label" id="card-label">Question</p>
+        <p class="card-text" id="card-text"></p>
+      </article>
+
+      <div class="primary-actions">
+        <button class="secondary" id="previous-btn" type="button">Previous</button>
+        <button class="answer-btn" id="show-answer-btn" type="button">Show Answer</button>
+        <button class="secondary" id="next-btn" type="button">Next</button>
+      </div>
+
+      <div class="option-panel" aria-label="Study options">
+        <div class="option-group">
+          <label for="theme-select">Theme</label>
+          <select id="theme-select">
+            <option value="sunrise">Sunrise</option>
+            <option value="ocean">Ocean</option>
+            <option value="candy">Candy</option>
+            <option value="forest">Forest</option>
+          </select>
+        </div>
+
+        <div class="option-group">
+          <label for="speed-select">Slideshow Speed</label>
+          <select id="speed-select">
+            <option value="2000">2 seconds</option>
+            <option value="3500" selected>3.5 seconds</option>
+            <option value="5000">5 seconds</option>
+          </select>
+        </div>
+
+        <label class="toggle-option">
+          <input id="reverse-toggle" type="checkbox">
+          Answer first
+        </label>
+
+        <button class="slideshow-btn" id="slideshow-btn" type="button">Start Slideshow</button>
+        <button class="secondary" id="shuffle-btn" type="button">Shuffle</button>
+      </div>
+    </section>
+
+    <section class="editor-panel" aria-labelledby="editor-title">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Customize</p>
+          <h2 id="editor-title">Manage Cards</h2>
+        </div>
+        <button id="cancel-edit-btn" class="ghost hidden" type="button">Cancel Edit</button>
+      </div>
+
+      <form id="card-form" class="card-form">
+        <label for="question-input">Question</label>
+        <textarea id="question-input" rows="3" placeholder="Enter a study question" required></textarea>
+
+        <label for="answer-input">Answer</label>
+        <textarea id="answer-input" rows="3" placeholder="Enter the answer" required></textarea>
+
+        <button id="save-card-btn" type="submit">Add Flashcard</button>
+      </form>
+
+      <div class="deck-list" id="deck-list" aria-label="Flashcard list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6d4aff" />
+    <title>LingoBloom — Learn a little, every day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" aria-label="LingoBloom home"><span class="brand-mark">✦</span><span>Lingo<span>Bloom</span></span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <button class="nav-link active" data-view="home"><span>⌂</span> Home</button>
+          <button class="nav-link" data-view="learn"><span>◫</span> Learn</button>
+          <button class="nav-link" data-view="practice"><span>✎</span> Practice</button>
+          <button class="nav-link" data-view="progress"><span>◔</span> Progress</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="streak-card"><span class="flame">🔥</span><div><strong id="streakCount">4 day streak!</strong><small>Keep your flame glowing</small></div></div>
+          <button class="profile" id="profileButton"><span class="avatar">H</span><span><strong>Harshita</strong><small>Level 3 · Explorer</small></span><span class="more">•••</span></button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+          <div class="language-picker"><span id="languageFlag">🇪🇸</span><select id="languageSelect" aria-label="Learning language"><option value="Spanish">Spanish</option><option value="French">French</option><option value="Japanese">Japanese</option></select><span>⌄</span></div>
+          <div class="top-actions"><button class="icon-button" id="notificationsButton" aria-label="Notifications">♧<i></i></button><button class="help-button" id="helpButton">? <span>Help</span></button></div>
+        </header>
+
+        <section id="home" class="view active">
+          <div class="hero-row">
+            <div><p class="eyebrow">MONDAY, JULY 20</p><h1>Hola, Harshita! <span class="wave">👋</span></h1><p class="subheading">Ready for a small win today?</p></div>
+            <div class="daily-goal"><div class="goal-ring"><span id="goalNumber">2</span><small>/ 5</small></div><div><strong>Daily goal</strong><small>3 more to go!</small></div></div>
+          </div>
+
+          <section class="lesson-banner">
+            <div class="lesson-art"><span class="sun">☀</span><span class="flower one">✿</span><span class="flower two">✿</span><span class="flower three">✿</span><span class="butterfly">⌁</span></div>
+            <div class="lesson-copy"><p class="eyebrow">TODAY'S LESSON · 8 MIN</p><h2>At the café</h2><p>Order your favorite drink and make small talk.</p><div class="lesson-meta"><span>◉ 12 new words</span><span>◌ Beginner</span></div></div>
+            <button class="primary-button start-lesson">Start lesson <span>→</span></button>
+          </section>
+
+          <section class="section-heading"><div><h2>Continue learning</h2><p>Pick up right where you left off.</p></div><button class="text-button" data-view="learn">See all <span>→</span></button></section>
+          <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <section id="learn" class="view">
+          <div class="page-title"><p class="eyebrow">YOUR LEARNING PATH</p><h1>Explore Spanish</h1><p class="subheading">Short, friendly lessons built around real conversations.</p></div>
+          <section class="flashcard-wrap"><div><p class="eyebrow">DAILY FLASHCARD</p><h2>One word, right now</h2><p>Tap the card to reveal the meaning, then hear it aloud.</p></div><button class="flashcard" id="flashcard" aria-label="Flip flashcard"><span class="flash-front"><b>Gracias</b><small>Tap to reveal</small></span><span class="flash-back"><b>Thank you</b><small>GRAH-syahs · <em id="speakWord">◖ Listen</em></small></span></button></section>
+          <div class="category-tabs"><button class="chip active" data-category="all">All lessons</button><button class="chip" data-category="Vocabulary">Vocabulary</button><button class="chip" data-category="Grammar">Grammar</button><button class="chip" data-category="Phrases">Phrases</button></div>
+          <div class="lesson-list" id="lessonList"></div>
+        </section>
+
+        <section id="practice" class="view">
+          <div class="page-title"><p class="eyebrow">PRACTICE MAKES PROGRESS</p><h1>Quick practice</h1><p class="subheading">Build confidence with a five-question mini quiz.</p></div>
+          <div class="quiz-card" id="quizCard">
+            <div class="quiz-top"><span id="quizCounter">QUESTION 1 OF 5</span><div class="quiz-progress"><i id="quizBar"></i></div><button id="quitQuiz" aria-label="Reset quiz">↻</button></div>
+            <div class="quiz-body"><span class="quiz-icon">💬</span><h2 id="quizPrompt">How do you say “thank you” in Spanish?</h2><div class="answers" id="answers"></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p><button class="primary-button next-question" id="nextQuestion" disabled>Check answer <span>→</span></button></div>
+          </div>
+        </section>
+
+        <section id="progress" class="view">
+          <div class="page-title"><p class="eyebrow">YOUR JOURNEY</p><h1>Progress you can feel</h1><p class="subheading">Every small practice session adds up.</p></div>
+          <div class="stats-grid"><article><span>✦</span><strong id="wordsLearned">24</strong><small>Words learned</small></article><article><span>🔥</span><strong id="daysActive">4</strong><small>Days active</small></article><article><span>✓</span><strong id="quizScore">0%</strong><small>Best quiz score</small></article></div>
+          <div class="progress-panel"><div><h2>This week's activity</h2><p>You've made a lovely start. Keep the rhythm going.</p></div><div class="week-chart" id="weekChart"></div></div>
+          <div class="achievement"><div class="badge">✦</div><div><p class="eyebrow">NEXT MILESTONE</p><h2>Word collector</h2><p>Learn 6 more words to earn this badge.</p></div><div class="mini-progress"><i id="achievementBar"></i></div></div>
+        </section>
+      </main>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <aside class="mobile-drawer" id="mobileDrawer"><div class="drawer-head"><strong>LingoBloom</strong><button class="close-panel">×</button></div><button class="drawer-link" data-view="home">⌂ Home</button><button class="drawer-link" data-view="learn">◫ Learn</button><button class="drawer-link" data-view="practice">✎ Practice</button><button class="drawer-link" data-view="progress">◔ Progress</button></aside>
+    <section class="modal" id="profileModal"><button class="close-panel">×</button><span class="modal-avatar">H</span><p class="eyebrow">LEARNER PROFILE</p><h2>Harshita</h2><p>Level 3 · Explorer</p><div class="modal-stats"><span><b id="profileWords">24</b> words</span><span><b>4</b> day streak</span></div></section>
+    <section class="modal" id="notificationsModal"><button class="close-panel">×</button><p class="eyebrow">NOTIFICATIONS</p><h2>You’re all caught up</h2><p>Your daily lesson is ready whenever you are. Keep your streak glowing!</p><button class="primary-button start-lesson">Start today’s lesson <span>→</span></button></section>
+    <section class="modal" id="helpModal"><button class="close-panel">×</button><p class="eyebrow">HOW CAN WE HELP?</p><h2>A quick guide</h2><div class="help-list"><p><b>Learn</b><span>Explore vocabulary, grammar, and phrases.</span></p><p><b>Practice</b><span>Take a short quiz whenever you want.</span></p><p><b>Progress</b><span>Track your words, streak, and best score.</span></p></div></section>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
